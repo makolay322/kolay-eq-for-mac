@@ -35,8 +35,11 @@ Do not run it together with another system-wide equalizer.
 
 ## Use
 
-Click the slider icon in the menu bar, choose your **Output device**, then
-**EQ → Load parametric EQ…**. Sample profiles are in [`examples/`](examples).
+Click the slider icon in the menu bar, choose your **Output device**, then open
+**EQ: None** (or **EQ: \<profile\>**) → **Load parametric EQ…**. Loaded profiles are
+saved under `~/Library/Application Support/Kolay EQ for Mac/Profiles` (accessible via
+**Open profile folder**). You can also enter exact values with **Type bass value…** /
+**Type preamp value…**. Sample profiles are in [`examples/`](examples).
 
 Expected file format:
 
@@ -46,7 +49,7 @@ Filter 1: ON PK Fc 77 Hz Gain 0.4 dB Q 2.000
 Filter 2: ON LSC Fc 100 Hz Gain 5.0 dB Q 1.000
 ```
 
-Supported filter types: `PK`, `LSC`/`LS`, `HSC`/`HS`.
+Supported filter types: `PK`/`PEQ`, `LSC`/`LS`, `HSC`/`HS` (omitted `Q` defaults to `0.707`).
 
 The example profiles already contain a +5 dB bass shelf, so the bass slider adds to
 that (set it to -5 to cancel it). Some of them use large boosts, the HD600 one in

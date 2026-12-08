@@ -1,7 +1,6 @@
 # Kolay EQ for Mac
 
 A tiny menu bar parametric equalizer for macOS. *Kolay* is Turkish for "easy".
-[Türkçe açıklama aşağıda.](#türkçe)
 
 - Applies EQ **only to the output device you pick**; other outputs are left alone
 - Loads Equalizer APO / AutoEq parametric `.txt` files
@@ -60,19 +59,6 @@ particular: start at a low volume.
 ```bash
 ~/Applications/"Kolay EQ for Mac.app"/Contents/MacOS/KolayEQ --test kolay-eq-for-mac/examples/*.txt
 ```
-
-## Türkçe
-
-macOS için küçük bir menü çubuğu parametrik ekolayzırı.
-
-- EQ **yalnızca seçtiğin ses çıkışına** uygulanır
-- Parametrik `.txt` EQ dosyası yüklenir
-- Bas (100 Hz low shelf) ve preamp kaydırıcıları
-- Açılışta kendiliğinden başlar
-- Türkçe ve İngilizce (menüden **Dil**)
-
-Kurulum için yukarıdaki üç komutu sırayla çalıştır (macOS 14.4+ ve Xcode Command
-Line Tools gerekir). İlk açılışta ses yakalama iznini onayla.
 
 ## Credits
 

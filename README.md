@@ -1,71 +1,67 @@
 # Kolay EQ for Mac
 
-A tiny menu bar parametric equalizer for macOS. *Kolay* is Turkish for "easy".
+A lightweight macOS menu bar parametric equalizer powered by Core Audio process taps — no virtual audio driver and no external dependencies. (*Kolay* is Turkish for "easy".)
 
-- Applies EQ **only to the output device you pick**; other outputs are left alone
-- Loads Equalizer APO / AutoEq parametric `.txt` files
-- Bass boost slider (`LSC Fc 100 Hz Gain X dB Q 1.000`, -12 to +12 dB)
-- Preamp slider (-20 to +20 dB on top of the automatic anti-clipping preamp)
-- Launches at login
-- English and Turkish
-- No virtual audio driver and no dependencies: it uses Core Audio process taps
+## Requirements
+
+- **macOS 14.4** or later (Core Audio process taps API)
+- **Xcode Command Line Tools** (`xcode-select --install`) for building from source
+- **Screen & System Audio Recording** permission granted to `Kolay EQ for Mac.app` on first launch
+
+> Do not run Kolay EQ for Mac alongside another system-wide audio equalizer.
+
+## Audio Processing Features
+
+- **Per-device targeting:** Applies EQ **only to the output device you select**; all other audio outputs remain untouched.
+- **Equalizer APO / AutoEq parametric profiles:** Imports standard `.txt` parametric EQ files supporting `PK` / `PEQ` (peaking), `LSC` / `LS` (low-shelf), and `HSC` / `HS` (high-shelf) biquad filters (omitted `Q` defaults to `0.707`).
+- **Bass boost slider:** Live low-shelf adjustment (`LSC Fc 100 Hz Gain X dB Q 1.000`, `-12` to `+12 dB`) stacked cleanly on top of the active profile.
+- **Preamp & anti-clipping:** Manual preamp offset (`-20` to `+20 dB`) layered on top of automatic anti-clipping headroom calculation.
+- **Native menu bar app:** English and Turkish UI, optional launch at login (enabled on first run, toggleable in the menu), and zero virtual drivers or third-party runtime dependencies.
 
 ## Install
 
-Requires macOS 14.4 or later and the Xcode Command Line Tools (`xcode-select --install`).
+Build and install locally from source:
 
 ```bash
 git clone https://github.com/makolay322/kolay-eq-for-mac.git
-```
-
-```bash
 sh kolay-eq-for-mac/build.sh
-```
-
-```bash
 open ~/Applications/"Kolay EQ for Mac.app"
 ```
 
-On first launch, allow audio capture when macOS asks. If you hear nothing, check
-System Settings → Privacy & Security → Screen & System Audio Recording.
+On first launch, allow audio capture when macOS prompts. If you hear no audio, verify **System Settings → Privacy & Security → Screen & System Audio Recording**.
 
-Launch at login is turned on at first run; you can turn it off in the menu.
-Do not run it together with another system-wide equalizer.
+## Usage
 
-## Use
+1. Click the slider icon in the macOS menu bar and pick your target **Output device**.
+2. Open **EQ: None** (or **EQ: \<profile\>**) → **Load parametric EQ…** to import a `.txt` profile.
+3. Imported profiles are stored under `~/Library/Application Support/Kolay EQ for Mac/Profiles` (accessible via **Open profile folder**).
+4. Adjust bass or preamp using the sliders, or enter exact numbers with **Type bass value…** / **Type preamp value…**.
 
-Click the slider icon in the menu bar, choose your **Output device**, then open
-**EQ: None** (or **EQ: \<profile\>**) → **Load parametric EQ…**. Loaded profiles are
-saved under `~/Library/Application Support/Kolay EQ for Mac/Profiles` (accessible via
-**Open profile folder**). You can also enter exact values with **Type bass value…** /
-**Type preamp value…**. Sample profiles are in [`examples/`](examples).
+Sample profiles are included in [`examples/`](examples):
 
-Expected file format:
-
-```
+```text
 Preamp: -5.6 dB
 Filter 1: ON PK Fc 77 Hz Gain 0.4 dB Q 2.000
 Filter 2: ON LSC Fc 100 Hz Gain 5.0 dB Q 1.000
 ```
 
-Supported filter types: `PK`/`PEQ`, `LSC`/`LS`, `HSC`/`HS` (omitted `Q` defaults to `0.707`).
+> **Note:** The sample profiles already include a `+5 dB` bass shelf, so the bass slider adds on top of that (set `-5 dB` to cancel it). Some profiles (especially HD600) apply large boosts — start at a low listening volume.
 
-The example profiles already contain a +5 dB bass shelf, so the bass slider adds to
-that (set it to -5 to cancel it). Some of them use large boosts, the HD600 one in
-particular: start at a low volume.
+## Testing
 
-## Test
+Verify profile parsing and filter math against the bundled sample profiles:
 
 ```bash
 ~/Applications/"Kolay EQ for Mac.app"/Contents/MacOS/KolayEQ --test kolay-eq-for-mac/examples/*.txt
 ```
 
+## Privacy
+
+Runs entirely offline on your Mac. Audio is processed locally in memory via Core Audio; there is no network usage, telemetry, or analytics.
+
 ## Credits
 
-The tap-based audio path follows the approach used in
-[MacEQ](https://github.com/jatinindia/MacEQ). Filters use the RBJ Audio EQ Cookbook.
-The example profiles target RTINGS headphone measurements; this project is not
-affiliated with RTINGS.
+The Core Audio process-tap audio path follows the approach used in [MacEQ](https://github.com/jatinindia/MacEQ). Biquad filter coefficients follow the RBJ Audio EQ Cookbook. Sample profiles target RTINGS headphone measurements; this project is not affiliated with RTINGS.
 
 ## License
 

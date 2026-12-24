@@ -1,6 +1,12 @@
 # Kolay EQ for Mac
 
-> **Moved:** development continues in [kolay-mac](https://github.com/makolay322/kolay-mac), with a one-line install and automatic updates.
+> **Moved:** development continues in [kolay-mac](https://github.com/makolay322/kolay-mac), where the app is called **Kolay EQ** and updates itself. Install it with:
+>
+> ```sh
+> curl -fsSL https://raw.githubusercontent.com/makolay322/kolay-mac/main/install.sh | sh -s -- eq
+> ```
+>
+> The rest of this page describes the earlier standalone version in this repository.
 
 A lightweight macOS menu bar parametric equalizer powered by Core Audio process taps — no virtual audio driver and no external dependencies. (*Kolay* is Turkish for "easy".)
 
